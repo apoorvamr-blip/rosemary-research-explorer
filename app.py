@@ -656,3 +656,5 @@ st.divider()
 st.caption(
     "Rosemary Research Explorer | Biotechnology Research Project"
 )
+st.title("🌿 Rosemary Research Explorer")
+st.success("Main page rendering test")
