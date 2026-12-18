@@ -3,14 +3,14 @@ import streamlit as st
 import pandas as pd
 import plotly.express as px
 
-# ---------------- PAGE CONFIG ----------------
+# PAGE CONFIG
 st.set_page_config(
     page_title="Rosemary Research Explorer",
     page_icon="🌿",
     layout="wide"
 )
 
-# ---------------- STYLING ----------------
+# STYLING
 st.markdown("""
 <style>
 .stApp {
@@ -22,16 +22,10 @@ h1, h2, h3 {
 [data-testid="stSidebar"] {
     background-color: #E8EFE3;
 }
-.metric-card {
-    background-color: white;
-    padding: 18px;
-    border-radius: 12px;
-}
 </style>
 """, unsafe_allow_html=True)
 
-# ---------------- DATA ----------------
-
+# DATA
 tpc_data = pd.DataFrame({
     "Sample": ["Distillation residue", "Extract", "Distillate"],
     "Absorbance (OD)": [0.743, 0.291, 0.009]
@@ -39,14 +33,9 @@ tpc_data = pd.DataFrame({
 
 docking_data = pd.DataFrame({
     "Compound": [
-        "1,8-Cineole",
-        "Camphor",
-        "Borneol",
-        "Verbenone",
-        "Alpha-Terpineol",
-        "Camphene",
-        "Alpha-Pinene",
-        "Linalool"
+        "1,8-Cineole", "Camphor", "Borneol",
+        "Verbenone", "Alpha-Terpineol", "Camphene",
+        "Alpha-Pinene", "Linalool"
     ],
     "PubChem CID": [
         "2758", "2537", "64685", "29025",
@@ -58,10 +47,9 @@ docking_data = pd.DataFrame({
     "Contact Residues": [31, 18, 30, 32, 37, 24, 28, 24]
 })
 
-# ---------------- SIDEBAR ----------------
-
+# SIDEBAR
 st.sidebar.title("🌿 Rosemary Explorer")
-st.sidebar.caption("Biotechnology Research Dashboard")
+st.sidebar.write("Biotechnology Research Dashboard")
 
 page = st.sidebar.selectbox(
     "Navigate",
@@ -75,37 +63,34 @@ page = st.sidebar.selectbox(
     ]
 )
 
-st.sidebar.markdown("---")
-st.sidebar.caption("Rosemary phytochemical and computational study")
-
-# ---------------- PROJECT OVERVIEW ----------------
-
+# PAGE 1: OVERVIEW
 if page == "Project Overview":
 
     st.title("🌿 Rosemary Research Explorer")
+
     st.subheader(
         "Phytochemical Evaluation and Molecular Docking "
         "of Rosemary Compounds Against KEAP1"
     )
 
-    st.markdown("""
-    This research explores the phytochemical properties of rosemary
-    (*Rosmarinus officinalis*) through experimental analysis and
-    computational molecular docking.
+    st.write("""
+    This research investigates the phytochemical properties
+    of rosemary (Rosmarinus officinalis) through experimental
+    analysis and computational molecular docking.
 
-    The study combines extraction, antioxidant evaluation,
-    total phenolic content estimation, and molecular docking
-    to investigate the potential interactions of rosemary
-    phytochemicals with the KEAP1 protein.
+    The study includes extraction, antioxidant evaluation,
+    total phenolic content analysis and molecular docking
+    against the KEAP1 protein.
     """)
 
-    col1, col2, col3 = st.columns(3)
+    c1, c2, c3 = st.columns(3)
 
-    col1.metric("Docked compounds", "8")
-    col2.metric("TPC samples", "3")
-    col3.metric("Target protein", "KEAP1")
+    c1.metric("Docked compounds", "8")
+    c2.metric("TPC samples", "3")
+    c3.metric("Target protein", "KEAP1")
 
-    st.markdown("---")
+    st.divider()
+
     st.subheader("Research Workflow")
 
     st.markdown("""
@@ -114,81 +99,72 @@ if page == "Project Overview":
     3. DPPH antioxidant assay
     4. Total phenolic content analysis
     5. Molecular docking against KEAP1
-    6. Comparative interpretation of results
+    6. Comparative interpretation
     """)
 
-# ---------------- DISTILLATION ----------------
-
+# PAGE 2: DISTILLATION
 elif page == "Distillation & Extraction":
 
     st.title("Distillation & Extraction")
 
     st.write("""
-    Rosemary was processed to obtain different fractions for
-    subsequent phytochemical analysis.
+    Rosemary was processed to obtain different fractions
+    for subsequent phytochemical analysis.
     """)
 
-    st.subheader("Fractions obtained")
+    c1, c2, c3 = st.columns(3)
 
-    col1, col2, col3 = st.columns(3)
+    c1.info("RESIDUE\n\nMaterial remaining after processing.")
+    c2.info("EXTRACT\n\nExtracted rosemary sample.")
+    c3.info("DISTILLATE\n\nCollected aqueous distillate (hydrosol).")
 
-    col1.info("**Residue**\n\nMaterial remaining after processing.")
-    col2.info("**Extract**\n\nExtracted rosemary sample.")
-    col3.info("**Distillate**\n\nCollected aqueous distillate (hydrosol).")
-
-    st.subheader("Analytical objective")
+    st.subheader("Analytical Objective")
 
     st.write("""
-    The different fractions can be compared to investigate
+    The different fractions are compared to investigate
     their phytochemical characteristics and antioxidant potential.
     """)
 
     st.warning(
-        "Add your actual distillation conditions, sample quantities "
+        "Add actual distillation conditions, sample quantities "
         "and extraction details when available."
     )
 
-# ---------------- DPPH ----------------
-
+# PAGE 3: DPPH
 elif page == "DPPH Antioxidant Assay":
 
     st.title("DPPH Antioxidant Assay")
 
     st.write("""
-    The DPPH assay is used to evaluate the free-radical scavenging
-    potential of a sample. A reduction in DPPH absorbance indicates
-    radical scavenging activity.
+    The DPPH assay evaluates the free-radical scavenging
+    potential of a sample. A decrease in DPPH absorbance
+    indicates radical scavenging activity.
     """)
-
-    st.subheader("Available observation")
 
     st.metric("Residue reading", "0.743")
 
     st.warning("""
-    The value 0.743 has not yet been classified as absorbance
-    or percentage inhibition. Therefore, antioxidant activity
-    cannot be calculated or interpreted from this value alone.
+    The value 0.743 has not yet been confirmed as absorbance
+    or percentage inhibition.
 
-    Control absorbance and sample absorbance are required if
-    percentage inhibition is to be calculated.
+    Control absorbance and sample absorbance are required
+    to calculate percentage inhibition.
     """)
 
-    st.latex(
-        r"\\%\\text{ Inhibition} = "
-        r"\\frac{A_{control}-A_{sample}}{A_{control}}"
-        r"\\times 100"
+    st.write(
+        "Percentage inhibition = "
+        "((Control absorbance - Sample absorbance) / "
+        "Control absorbance) × 100"
     )
 
-# ---------------- TPC ----------------
-
+# PAGE 4: TPC
 elif page == "Total Phenolic Content":
 
     st.title("Total Phenolic Content (TPC)")
 
     st.write("""
-    Total phenolic content is commonly estimated using the
-    Folin-Ciocalteu method. The readings below are the currently
-    available absorbance observations.
+    Total phenolic content is commonly estimated using
+    the Folin-Ciocalteu method.
     """)
 
     st.dataframe(tpc_data, use_container_width=True)
@@ -197,44 +173,41 @@ elif page == "Total Phenolic Content":
         tpc_data,
         x="Sample",
         y="Absorbance (OD)",
-        color="Sample",
         title="TPC Assay: Absorbance Comparison",
         text="Absorbance (OD)"
     )
 
-    fig.update_layout(showlegend=False)
     st.plotly_chart(fig, use_container_width=True)
 
     st.warning("""
-    These are absorbance readings, not calculated phenolic
-    concentrations. A gallic acid calibration curve and the
-    relevant dilution factors are needed to report TPC as
-    mg GAE/g or another appropriate unit.
+    These values are absorbance readings, not calculated
+    phenolic concentrations. A gallic acid calibration curve
+    and dilution factors are required to calculate TPC.
     """)
 
     st.download_button(
-        "Download TPC Data",
+        label="Download TPC Data",
         data=tpc_data.to_csv(index=False),
         file_name="rosemary_tpc_data.csv",
         mime="text/csv"
     )
 
-# ---------------- MOLECULAR DOCKING ----------------
-
+# PAGE 5: MOLECULAR DOCKING
 elif page == "Molecular Docking":
 
     st.title("Molecular Docking Analysis")
 
     st.write("""
-    Structure-based molecular docking was performed to investigate
-    the predicted binding of selected rosemary compounds with KEAP1.
+    Structure-based molecular docking was performed to
+    investigate predicted interactions between selected
+    rosemary compounds and the KEAP1 protein.
     """)
 
-    col1, col2, col3 = st.columns(3)
+    c1, c2, c3 = st.columns(3)
 
-    col1.metric("Target protein", "KEAP1")
-    col2.metric("PDB ID", "4IFJ")
-    col3.metric("Docking platform", "CB-Dock2")
+    c1.metric("Target", "KEAP1")
+    c2.metric("PDB ID", "4IFJ")
+    c3.metric("Platform", "CB-Dock2")
 
     st.subheader("Docking Results")
 
@@ -248,51 +221,41 @@ elif page == "Molecular Docking":
         docking_data.sort_values("Binding Energy (kcal/mol)"),
         x="Compound",
         y="Binding Energy (kcal/mol)",
-        color="Binding Energy (kcal/mol)",
-        title="Predicted Binding Energy of Rosemary Compounds",
+        title="Predicted Binding Energy",
         text="Binding Energy (kcal/mol)"
     )
 
     fig.update_layout(xaxis_tickangle=-35)
-    st.plotly_chart(fig, use_container_width=True)
 
-    st.subheader("Preliminary Interpretation")
+    st.plotly_chart(fig, use_container_width=True)
 
     best = docking_data.loc[
         docking_data["Binding Energy (kcal/mol)"].idxmin()
     ]
 
     st.success(
-        f"{best['Compound']} showed the most negative predicted "
-        f"binding energy in this dataset: "
+        f"{best['Compound']} has the most negative predicted "
+        f"binding energy: "
         f"{best['Binding Energy (kcal/mol)']} kcal/mol."
     )
 
     st.info("""
     More negative predicted binding energies generally indicate
-    more favourable predicted binding. Small differences should
-    not be overinterpreted.
+    more favourable predicted binding.
 
-    Contact residue counts describe the reported contacts and
-    do not independently establish binding strength.
-    """)
-
-    st.warning("""
-    Docking is computational evidence only. It does not establish
-    KEAP1 inhibition, Nrf2 activation, or biological antioxidant
-    activity. Further interaction analysis and experimental
-    validation are required.
+    Contact residue counts alone do not establish binding strength.
+    Docking does not prove KEAP1 inhibition or Nrf2 activation.
+    Experimental validation is required.
     """)
 
     st.download_button(
-        "Download Docking Results",
+        label="Download Docking Results",
         data=docking_data.to_csv(index=False),
         file_name="rosemary_docking_results.csv",
         mime="text/csv"
     )
 
-# ---------------- INTEGRATED RESULTS ----------------
-
+# PAGE 6: INTEGRATED RESULTS
 elif page == "Integrated Results":
 
     st.title("Integrated Results")
@@ -300,23 +263,21 @@ elif page == "Integrated Results":
     st.subheader("Experimental Analysis")
 
     st.write("""
-    The TPC absorbance observations show differences among
-    the rosemary fractions. The distillation residue has the
-    highest recorded absorbance, followed by the extract and
-    distillate.
+    The available TPC absorbance readings differ among
+    the rosemary fractions. The residue has the highest
+    recorded absorbance, followed by the extract and distillate.
     """)
 
     st.dataframe(tpc_data, use_container_width=True)
 
-    st.markdown("---")
+    st.divider()
 
     st.subheader("Computational Analysis")
 
     st.write("""
-    Eight rosemary compounds have available docking results
-    against the KEAP1 target protein. Camphor and borneol
-    show the most negative predicted binding energies in
-    the current dataset.
+    Eight compounds have available docking results against KEAP1.
+    Camphor and borneol show the most negative predicted
+    binding energies in the current dataset.
     """)
 
     st.dataframe(
@@ -325,23 +286,22 @@ elif page == "Integrated Results":
         hide_index=True
     )
 
-    st.markdown("---")
+    st.divider()
 
-    st.subheader("Overall Research Interpretation")
+    st.subheader("Overall Interpretation")
 
     st.write("""
-    The experimental and computational components provide
+    Experimental and computational analyses provide
     complementary preliminary information about rosemary.
 
-    Further work, including calibration-based TPC calculations,
+    Further work involving calibration-based TPC calculations,
     complete DPPH analysis, detailed protein-ligand interaction
-    studies, and experimental validation, is necessary before
-    drawing biological conclusions.
+    studies and experimental validation is required.
     """)
 
-# ---------------- FOOTER ----------------
+# FOOTER
+st.divider()
 
-st.markdown("---")
 st.caption(
     "Rosemary Research Explorer | Biotechnology Research Project"
 )
